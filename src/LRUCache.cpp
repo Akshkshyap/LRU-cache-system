@@ -50,6 +50,23 @@ bool LRUCache::isExpired(Node* node){
     return time(0) >= node->expiryTime;
 }
 
+void LRUCache::cleanupExpired(){
+    Node* curr = head->next;
+
+    while(curr != tail){
+        Node* nextNode = curr->next;
+
+        if(isExpired(curr)){
+
+            deleteNode(curr);
+            cache.erase(curr->key);
+            delete curr;
+        }
+        
+        curr = nextNode;
+    }
+}
+
 int LRUCache::get(int key){
     if(cache.find(key) == cache.end()){
         return -1;
@@ -77,6 +94,8 @@ void LRUCache::put(int key, int value, int tt1){
         return;
     }
 
+    cleanupExpired();
+
     if(cache.find(key) != cache.end()){
         Node* node = cache[key];
         node->value = value;
@@ -87,17 +106,19 @@ void LRUCache::put(int key, int value, int tt1){
         else{
             node->expiryTime = time(0) + tt1;
         }
-        
+
         deleteNode(node);
         addNode(node);
         return;
     }
+
     if(cache.size() == capacity){
         Node* lru = tail->prev;
         deleteNode(lru);
         cache.erase(lru->key);
         delete lru;
     }
+    
     Node* newNode = new Node(key, value);
     addNode(newNode);
     cache[key] = newNode;
