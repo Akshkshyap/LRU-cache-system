@@ -17,6 +17,7 @@ private:
     
     void addNode(Node* node);
     void deleteNode(Node* node);
+    bool isExpired(Node* node);
 
 public:
     LRUCache(int cap);
@@ -25,7 +26,7 @@ public:
     
     int get(int key);
 
-    void put(int key, int value);
+    void put(int key, int value, int tt1 = -1);
 
     void display();
 };
