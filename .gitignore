@@ -1,0 +1,12 @@
+# Compiled executables
+cache
+thread_demo
+*.exe
+*.out
+*.o
+
+# VS Code configuration
+.vscode/
+
+# Build directories
+build/
