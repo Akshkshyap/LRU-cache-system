@@ -68,6 +68,9 @@ void LRUCache::cleanupExpired(){
 }
 
 int LRUCache::get(int key){
+
+    lock_guard<mutex> lock(mtx);
+
     if(cache.find(key) == cache.end()){
         return -1;
     }
@@ -89,6 +92,8 @@ int LRUCache::get(int key){
 }
 
 void LRUCache::put(int key, int value, int tt1){
+
+    lock_guard<mutex> lock(mtx);
 
     if(capacity <= 0){
         return;
@@ -125,6 +130,8 @@ void LRUCache::put(int key, int value, int tt1){
 }
 
 void LRUCache::display(){
+    lock_guard<mutex> lock(mtx);
+    
     Node* temp = head->next;
     cout << "Cache state: ";
     while(temp != tail){

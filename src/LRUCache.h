@@ -2,6 +2,7 @@
 #define LRU_CACHE_H
 
 #include<unordered_map>
+#include <mutex>
 #include "Node.h"
 
 using namespace std;
@@ -14,6 +15,8 @@ private:
 
     Node* head;
     Node* tail;
+
+    mutex mtx;
     
     void addNode(Node* node);
     void deleteNode(Node* node);
